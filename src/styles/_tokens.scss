@@ -1,0 +1,49 @@
+@use 'sass:map';
+
+$font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+
+$ink: #333333;
+$text: #66615b;
+$muted: #6f6a63;
+$paper: #f4f3ef;
+$white: #ffffff;
+$input-border: #dddddd;
+$dark: #0c0a0a;
+$on-dark: #d6d1c9;
+
+$accent: #ffc72c;
+$accent-hover: #f5b700;
+$accent-ink: #9a6c00;
+$on-accent: #0c0a0a;
+
+$danger: #b42318;
+$danger-bg: #fff4f1;
+$success: #1f6f43;
+$success-bg: #eef6f0;
+
+$radius: 4px;
+$radius-card: 12px;
+$radius-round: 30px;
+
+$card-shadow: 0 6px 10px -4px rgba(0, 0, 0, 0.15);
+
+$container: 1140px;
+$gutter: 16px;
+
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+);
+
+@mixin up($bp) {
+  @media (min-width: map.get($breakpoints, $bp)) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 3px solid $accent-ink;
+  outline-offset: 2px;
+}

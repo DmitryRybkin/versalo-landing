@@ -1,0 +1,53 @@
+---
+import { starterPlan } from '../site';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <h1 id="hero-title">Sell in 30 languages by Friday</h1>
+    <p class="subtitle">Translate your Shopify store in one click and welcome shoppers in their own language.</p>
+    <div class="actions">
+      <a class="btn" href="#signup">Start for ${starterPlan.price}/month</a>
+      <a class="btn btn-outline-neutral" href="#pricing">See pricing</a>
+    </div>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../styles/tokens' as *;
+
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-block: 120px 80px;
+    background: $dark;
+    color: $white;
+    text-align: center;
+  }
+
+  h1 {
+    color: $white;
+    font-size: clamp(2.5rem, 1.3rem + 5.2vw, 5.25rem);
+    font-weight: 300;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .subtitle {
+    max-width: 720px;
+    margin: 24px auto 0;
+    font-size: clamp(1.125rem, 1rem + 0.7vw, 1.625rem);
+    font-weight: 300;
+    line-height: 1.45;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 40px;
+  }
+</style>

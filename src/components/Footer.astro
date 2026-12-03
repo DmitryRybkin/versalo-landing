@@ -1,0 +1,54 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#benefits">Why Versalo</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#signup">Sign up</a></li>
+      </ul>
+    </nav>
+    <p>© {year} Versalo</p>
+  </div>
+</footer>
+
+<style lang="scss">
+  @use '../styles/tokens' as *;
+
+  .footer {
+    padding-block: 28px;
+    background: $paper;
+    font-size: 0.8125rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 32px;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: $ink;
+    font-weight: 600;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    &:hover {
+      color: $accent-ink;
+    }
+  }
+</style>

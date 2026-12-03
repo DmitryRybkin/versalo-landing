@@ -1,0 +1,101 @@
+---
+import { starterPlan } from '../site';
+
+const features = ['All 30 languages', 'One-click store translation', 'Billed monthly'];
+---
+
+<section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+  <div class="container">
+    <div class="section-intro">
+      <h2 id="pricing-title">One plan, all 30 languages</h2>
+      <p class="lead">Everything you need to translate your Shopify store, for one monthly price.</p>
+    </div>
+
+    <article class="plan" aria-labelledby="plan-name">
+      <h3 id="plan-name">{starterPlan.name}</h3>
+      <p class="price">
+        <span class="amount">${starterPlan.price}</span><span class="period">/month</span>
+      </p>
+      <ul class="features">
+        {features.map((feature) => <li>{feature}</li>)}
+      </ul>
+      <a class="btn" href="#signup">Choose Starter</a>
+    </article>
+  </div>
+</section>
+
+<style lang="scss">
+  @use '../styles/tokens' as *;
+
+  .pricing {
+    background: $dark;
+
+    h2 {
+      color: $white;
+    }
+
+    .lead {
+      color: $on-dark;
+    }
+  }
+
+  .plan {
+    max-width: 380px;
+    margin: 56px auto 0;
+    padding: 40px 32px;
+    background: $white;
+    border-radius: $radius-card;
+    box-shadow: $card-shadow;
+    text-align: center;
+
+    .btn {
+      margin-top: 32px;
+    }
+  }
+
+  .price {
+    margin-top: 16px;
+    color: $ink;
+  }
+
+  .amount {
+    font-size: 4rem;
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .period {
+    margin-left: 4px;
+    color: $muted;
+    font-size: 1.125rem;
+  }
+
+  .features {
+    display: inline-block;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+
+    li {
+      position: relative;
+      padding-left: 28px;
+
+      + li {
+        margin-top: 10px;
+      }
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0.35em;
+        left: 2px;
+        width: 12px;
+        height: 7px;
+        border-bottom: 2px solid $accent-ink;
+        border-left: 2px solid $accent-ink;
+        transform: rotate(-45deg);
+      }
+    }
+  }
+</style>

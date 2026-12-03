@@ -1,0 +1,72 @@
+---
+import Logo from './Logo.astro';
+---
+
+<header class="header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Versalo home">
+      <Logo />
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li class="nav-link-item"><a href="#benefits">Why Versalo</a></li>
+        <li class="nav-link-item"><a href="#pricing">Pricing</a></li>
+        <li><a class="btn btn-outline-accent" href="#signup">Get started</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style lang="scss">
+  @use '../styles/tokens' as *;
+
+  .header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 2;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 80px;
+  }
+
+  .brand {
+    display: flex;
+    color: $white;
+    text-decoration: none;
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    a:not(.btn) {
+      color: $white;
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      text-transform: uppercase;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+
+  .nav-link-item {
+    display: none;
+
+    @include up(md) {
+      display: block;
+    }
+  }
+</style>
